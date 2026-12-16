@@ -4,7 +4,7 @@ AI-assisted pre-editing for filmmakers: raw footage → understanding → organi
 Local-first B.Tech student project. It is NOT an auto-editor: the human editor makes the creative decisions. Always call generated edits "AI-assisted rough cut".
 
 ## Non-negotiables
-1. **Local-first**: all processing runs on the user's machine. No cloud, no paid APIs, no internet during processing. Internet is allowed only at setup (installing dependencies, downloading models via `cinemind models pull`). Optional LLM features are behind a provider interface (`none` | `ollama`) and OFF by default; the app must be fully functional with `none`.
+1. **Local-first**: all processing runs on the user's machine. No cloud, no paid APIs, no internet during processing. Internet is allowed only at setup (installing dependencies, downloading models via `cinemind models pull`). Optional LLM features are behind a provider interface (`none` | `ollama`) and "off" by default; the app must be fully functional with `none`.
 2. **Non-destructive**: never modify, move, rename or delete source footage. All derived data lives under `data/` (gitignored).
 3. **Honest AI**: no fake or hard-coded "AI" output. If something is temporarily mocked, mark it `DEVELOPMENT PLACEHOLDER` in code + `docs/PROGRESS.md` and replace it before the phase is marked done. Never invent evaluation numbers; every metric in docs must come from a script in `eval/` that was actually run. Distinguish clearly: existing model/library vs our pipeline vs our scoring logic vs our evaluation.
 4. **Modular monolith**: one FastAPI app + one worker process. No microservices, no Docker, no Redis/Celery. Avoid over-engineering.
